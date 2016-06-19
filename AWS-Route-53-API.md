@@ -1,0 +1,1 @@
+Route 53 has an XML-based RESTful API for updating resource records in a zone.

@@ -1,3 +1,14 @@
+`dnsapi.ini` record template:
+```
+# Linode        API key
+linode          xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+`domains.ini` record template:
+```
+# Linode                                Domain ID
+example2.com    example2        linode  xxxxxx
+```
+
 Linode has an HTTP-based API for many of their services, including the DNS Manager. Two bits of information are needed:
 
 * An API key.

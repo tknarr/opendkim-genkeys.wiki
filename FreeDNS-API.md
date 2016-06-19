@@ -1,3 +1,14 @@
+`dnsapi.ini` record template:
+```
+# FreeDNS       dns_cookie value
+freedns         xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+`domains.ini` record template:
+```
+# FreeDNS                               Domain ID
+example1.com    example1        freedns xxxxxx
+```
+
 It's not an API as such, but mimicking the form post from the regular Web UI works for adding records. The needed information is:
 
 * The value of the `dns_cookie` cookie from your browser, for authentication.

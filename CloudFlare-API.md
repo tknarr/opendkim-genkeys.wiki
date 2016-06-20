@@ -13,11 +13,4 @@ CloudFlare uses a RESTful JSON-based API for creating records. It requires your 
 
 To find your global API key, go into "My Settings" and scroll down to the "API Key" section. You'll find a button there to view the API key and copy it to the clipboard for pasting into `dnsapi.ini`.
 
-To find the zone ID for a zone the only way is to use the API to list your zones. You can do this manually with:
-```
-curl -X GET "https://api.cloudflare.com/client/v4/zones?name=example.com&status=active&page=1&per_page=20&order=status&direction=desc&match=all" \
-  -H "X-Auth-Email: user@example.com" \
-  -H "X-Auth-Key: c2547eb745079dac9320b638f5e225cf483cc5cfdda41" \
-  -H "Content-Type: application/json"
-```
-Replace the email address and API key value in the `X-Auth-Email` and `X-Auth-Key` header values with your own. The output is unformatted JSON. If you have more than 20 domains this will only list the first 20, increment the value of the `page` query-string variable and run the command again to get the next 20. Find the item with the domain name you're looking for in the `name` attribute, it's zone ID is the value of the `id` attribute.
+To find the zone ID for a zone the only apparent way is to use the API to list your zones. As of v1.3.1 the package includes the `cloudflare_list_zone_ids.py` script which will retrieve the list of zones under your account and print out the domain ID and name as a tab-separated list on standard output (status and error logging goes to standard error). It accepts your global API key and account email address, plus an optional domain name if you want to retrieve the ID for just that domain's zone, on the command line. It accepts the standard `--help` option to print out it's usage information.
